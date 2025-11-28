@@ -1,0 +1,238 @@
+---
+title: |
+  | Name of Student: Christopher Allwood
+  | Student ID: 3174698
+  |
+  |
+
+  | ECON 7201
+  | Applied Econometrics
+subtitle: "Assignment 4"
+format: 
+  pdf:
+    include-in-header: 
+      text: |
+        \usepackage{fancyhdr}
+        \fancypagestyle{style2}{
+        \fancyhf{}
+        \fancyhead[R]{Assignment 1}
+        \fancyhead[L]{ECON 3201}
+        \fancyfoot[C]{\thepage}
+        \renewcommand{\headrulewidth}{1pt}
+        }
+        \pagestyle{style2}
+execute: 
+  eval: true
+  echo: true
+---
+
+
+```{r}
+#| include: false
+
+library(AER)
+library(np)
+
+```
+
+\vspace{-1in}
+
+## Due Date {.unnumbered}
+
+Please submit your assignment by **11:50PM on Friday December 5th**. To submit your assignment, upload your assignment PDF and Quarto document. 
+
+## Directions
+
+Answer all questions in the space provided, and use Quarto. The assignment is divided into three sections, Quarto, Econometric Theory, and Analysis.
+
+# Questions
+
+## Quarto
+
+1.  Let $y$ denote an outcome variable of interest with a data generating process of $$y=0.5z+u,$$ with $E(zu)\neq0$. Now, suppose there exists a variable $w$ such that $$z=0.2w+v,$$ where $v$ is an idiosyncratic error term.
+    a)  The following `R` code chunk computes this relationship and plots the true data generating process using the `curve()` command [3 Marks].
+        i)  Add the label `fig-dgp` to the figure and add the caption "True Data Generating Process".
+        ii) Add the following text below the figure: "`@fig-dgp` displays the true DGP".
+        iii) Change `echo: false` to remove the `R` code from the rendered PDF.
+
+```{r}
+#| echo: false
+#| eval: true
+#| dev: 'tikz'
+#| label: "fig-cap"
+#| fig-cap: "True Data Generating Process"
+
+phi <- function(z) { 0.5*z }
+trim <- 0.0025
+n <- 500
+v  <- rnorm(n,mean=0,sd=.27)
+eps <- rnorm(n,mean=0,sd=0.05)
+u <- -0.5*v + eps
+w <- rnorm(n,mean=0,sd=1)
+z <- 0.2*w + v
+y <- phi(z) + u
+zsq <- z^2
+wsq <- w^2
+
+curve(phi,min(z),max(z),
+      ylab="y",
+      xlab="z",
+      lwd=1,lty=1)
+
+```
+
+@fig-cap displays the true DGP
+
+> b)  In the `R` code chunk below, add the OLS regression line using the command `abline(lm(z~w), col = "dark red", lty = 6)` below the `curve()` command. Add the label `fig-ols` to the figure and add the caption: "Fitted Values from OLS". Add the text: "`fig-ols` displays the regression line from OLS" below the figure. Change `echo: false` [2 Marks].
+
+```{r}
+#| echo: false
+#| dev: 'tikz'
+#| label: "fig-OLS"
+#| fig-cap: "Displays the regression line from OLS"
+
+
+curve(phi,min(z),max(z),
+      ylab="y",
+      xlab="z",
+      lwd=1,lty=1)
+
+abline(lm(z~w), col = "dark red", lty = 6)
+
+```
+
+> c)  In the `R` code chunk below, add both the OLS and IV regression lines using the command `abline(lm(z~w), col = "dark red", lty = 6)` and `abline(ivreg(y~z| w), col = "dark green", lty = 2)` below the `curve()` command. Add the label `fig-iv` to the figure and add the caption: "Fitted Values from OLS and IV". Add the text: "`fig-iv` displays the regression lines from OLS and IV" below the figure. Change `echo: false` [2 Marks].
+
+```{r}
+#| echo: false
+#| dev: 'tikz'
+#| label: "fig-IV"
+#| fig-cap: "Fitted Values from OLS and IV"
+#| fig-subcap: "Fig-IV displays the regression lines from OLS and IV"
+
+curve(phi,min(z),max(z),
+      ylab="y",
+      xlab="z",
+      lwd=1,lty=1)
+
+abline(lm(z~w), col = "dark red", lty = 6)
+abline(ivreg(y~z| w), col = "dark green", lty = 2)
+
+```
+
+## Theory
+
+2.  Define the following terms in a sentence (or short paragraph) and state the formula if appropriate.
+
+> a)  What does it mean for a regressor to be endogenous? [1 Mark]
+
+A regressor is endogenous when it is correlated with the residual in a regression model. For example: $Y_i=\beta_0 + \beta_1 x_1 + \beta_2 x_2 + \beta_3 x_3 + \mu_1$ where \mu is the residual within the regression model. Let us say, in this case, x_2 is correlated with the residual, then $Cov(x_2 , \mu_i)\neq 0$ This violates the OLS assumption of exogeneity and causes the regression to produce heteroskedastic errors.
+
+\vspace{1in}
+
+> b)  Local average treatment effect [1 Mark]
+
+The Local Average Treatment Effect (LATE) is the average causal effect of the treatment of a sub-group within the study that is changed by the introduction of an instrumental variable. This concept follows the following formula: $\beta_{IV} = \frac{E[Y|Z=1]-E[Y|Z=0]}{E[D|Z=1]-E[D|Z=0]}$ The numerator is the effet of the instrumental variable on the local sub-group and the denominator is the effect of the instrumental variable on the treatment.
+
+\vspace{1in}
+
+> c)  Instrumental variables
+
+>>   (i) Define an instrument [1 Mark] 
+
+An Instrument is a variable that helps to identify the causal effect of a potential endogenous regressor on an outcome variableT. he Relevance Condition: The instrument must be correlated with the endogenous variable, that is $ Cov (X,Z) \neq 0
+
+>>   (ii) State the relevance condition and exclusion restriction [2 Marks]
+
+The Relevance condition states that the Instrument must cause an effect on the outcome variable $Y_i$ only through the endogenous variable it represents and not through any other direction. $Cov(Z, u_i)= 0$
+
+
+
+
+\vspace{1in}
+
+## Analysis
+
+4.  The purpose of this exercise is to compare the estimates and standard errors obtained by correctly using 2SLS with those obtained using inappropriate procedures. Use the data file `WAGE2`
+
+> (a) Estimate the equation $$\log(wage)=\beta_0+\beta_1educ+\beta_2exper+\beta_3tenure+\beta_4black+u$$ by OLS. [2 Marks]
+
+```{r}
+#install.packages("wooldridge")
+library(wooldridge)
+data(wage2)
+```
+
+```{r}
+log_wage <- lm(lwage~educ + exper + tenure + black, data=wage2)
+summary(log_wage)
+```
+
+> (b) Estimate the first stage where $sibs$ is the IV for $educ$ [2 Marks]
+
+```{r}
+#| eval: true
+#| echo: true
+options(repos = c(CRAN = "https://cloud.r-project.org"))
+install.packages("estimatr")
+library(estimatr)
+
+iv_fs_log_wage <-lm(educ ~ sibs + exper + tenure + black, data=wage2)
+
+summary(iv_fs_log_wage)
+```
+
+> (c) Conduct and $F$ test using the `waldtest()` command on the first stage to test if the instrument is weak? [1 Mark]
+
+```{r}
+install.packages("lmtest")
+library(lmtest)
+waldtest(iv_fs_log_wage)
+```
+
+> (d) Run the second stage regression $$\log(wage_i)=\beta_0+\beta_1\widehat{educ}_i+\beta_2exper_i+\beta_3tenure_i+\beta_4black_i+u_i,$$ $i=1,...,n$.  [2 Marks]
+
+```{r}
+educ_hat <-fitted(iv_fs_log_wage)
+
+iv_stage2_log_wage <-lm(lwage ~ educ_hat + exper + tenure + black, data=wage2 )
+
+
+
+summary(iv_stage2_log_wage)
+```
+
+> (e) Use computer commands to estimate the equation $$\log(wage)=\beta_0+\beta_1educ+\beta_2exper+\beta_3tenure+\beta_4black+u$$ by 2SLS uisng `ivreg()` where $sibs$ is the IV for $educ$. Verify that $\hat{\beta}_j$ are identical to those obtained from part (d), but that the standard errors are somewhat different. [3 Marks]
+
+```{r}
+#install.packages("AER")
+install.packages("huxtable")
+library(AER)
+library(huxtable)
+
+```
+
+```{r}
+iv_2SLS_log_wage <-ivreg(lwage~educ + exper + tenure + black| 
+    sibs + exper + tenure + black, data = wage2
+)
+
+summary(iv_2SLS_log_wage)
+
+huxreg("OLS"= log_wage, "1st Stage"= iv_fs_log_wage, "2nd Stage"= iv_stage2_log_wage, "2SLS"= iv_2SLS_log_wage, statistics= "N")
+```
+
+> (f) Use the following two-step procedure, which generally yields inconsistent parameter estimates of the $\beta_j$, and not just inconsistent standard errors. In step one, regress $educ_i$ on $sibs_i$ only and obtain the fitted values, say $\widetilde{educ}_i$. Then in the second step, run the regression of $$\log(wage_i)=\beta_0+\beta_1\widetilde{educ}_i+\beta_2exper_i+\beta_3tenure_i+\beta_4black_i+u_i,$$ $i=1,...,n$. How does the estimate from this incorrect, two-step procedure compare with the correct 2SLS estimate of the return to education? [4 Marks]
+
+```{r}
+Step1 <- lm(educ ~ sibs, data=wage2)
+Step1_Fitted <- fitted(Step1)
+
+Step2 <- lm(lwage ~ Step1_Fitted + exper+tenure+black, data=wage2)
+
+huxreg("2 Step Incorrect" = Step2, "Correct 2SLS"= iv_2SLS_log_wage, statistics= "N" )
+
+```
+
+
+
