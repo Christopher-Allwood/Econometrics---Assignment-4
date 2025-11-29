@@ -3,8 +3,6 @@ title: |
   | Name of Student: Christopher Allwood
   | Student ID: 3174698
   |
-  |
-
   | ECON 7201
   | Applied Econometrics
 subtitle: "Assignment 4"
@@ -59,7 +57,7 @@ Answer all questions in the space provided, and use Quarto. The assignment is di
 #| echo: false
 #| eval: true
 #| dev: 'tikz'
-#| label: "fig-cap"
+#| label: "fig-dgp"
 #| fig-cap: "True Data Generating Process"
 
 phi <- function(z) { 0.5*z }
@@ -81,12 +79,14 @@ curve(phi,min(z),max(z),
 
 ```
 
-@fig-cap displays the true DGP
+@fig-dgp displays the true DGP
 
 > b)  In the `R` code chunk below, add the OLS regression line using the command `abline(lm(z~w), col = "dark red", lty = 6)` below the `curve()` command. Add the label `fig-ols` to the figure and add the caption: "Fitted Values from OLS". Add the text: "`fig-ols` displays the regression line from OLS" below the figure. Change `echo: false` [2 Marks].
 
 ```{r}
+#| fig-pos: 'H'
 #| echo: false
+#| eval: true
 #| dev: 'tikz'
 #| label: "fig-OLS"
 #| fig-cap: "Displays the regression line from OLS"
@@ -100,15 +100,18 @@ curve(phi,min(z),max(z),
 abline(lm(z~w), col = "dark red", lty = 6)
 
 ```
+@fig-OLS: "Fitted Values from OLS"
 
 > c)  In the `R` code chunk below, add both the OLS and IV regression lines using the command `abline(lm(z~w), col = "dark red", lty = 6)` and `abline(ivreg(y~z| w), col = "dark green", lty = 2)` below the `curve()` command. Add the label `fig-iv` to the figure and add the caption: "Fitted Values from OLS and IV". Add the text: "`fig-iv` displays the regression lines from OLS and IV" below the figure. Change `echo: false` [2 Marks].
 
 ```{r}
+#| fig-pos: 'H'
 #| echo: false
+#| eval: true
 #| dev: 'tikz'
 #| label: "fig-IV"
 #| fig-cap: "Fitted Values from OLS and IV"
-#| fig-subcap: "Fig-IV displays the regression lines from OLS and IV"
+
 
 curve(phi,min(z),max(z),
       ylab="y",
@@ -119,6 +122,8 @@ abline(lm(z~w), col = "dark red", lty = 6)
 abline(ivreg(y~z| w), col = "dark green", lty = 2)
 
 ```
+@fig-IV: "Fig-IV displays the regression lines from OLS and IV"
+
 
 ## Theory
 
@@ -132,7 +137,7 @@ A regressor is endogenous when it is correlated with the residual in a regressio
 
 > b)  Local average treatment effect [1 Mark]
 
-The Local Average Treatment Effect (LATE) is the average causal effect of the treatment of a sub-group within the study that is changed by the introduction of an instrumental variable. This concept follows the following formula: $\beta_{IV} = \frac{E[Y|Z=1]-E[Y|Z=0]}{E[D|Z=1]-E[D|Z=0]}$ The numerator is the effet of the instrumental variable on the local sub-group and the denominator is the effect of the instrumental variable on the treatment.
+The Local Average Treatment Effect (LATE) is the average causal effect of the treatment of a sub-group within the study that is changed by the introduction of an instrumental variable. This concept follows the following formula: $\beta_{IV} = \frac{E[Y|Z=1]-E[Y|Z=0]}{E[D|Z=1]-E[D|Z=0]}$ The numerator is the effect of the instrumental variable on the local sub-group and the denominator is the effect of the instrumental variable on the treatment.
 
 \vspace{1in}
 
@@ -140,7 +145,7 @@ The Local Average Treatment Effect (LATE) is the average causal effect of the tr
 
 >>   (i) Define an instrument [1 Mark] 
 
-An Instrument is a variable that helps to identify the causal effect of a potential endogenous regressor on an outcome variableT. he Relevance Condition: The instrument must be correlated with the endogenous variable, that is $ Cov (X,Z) \neq 0
+An Instrument is a variable that helps to identify the causal effect of a potential endogenous regressor on an outcome variable. he Relevance Condition: The instrument must be correlated with the endogenous variable, that is $ Cov (X,Z) \neq 0
 
 >>   (ii) State the relevance condition and exclusion restriction [2 Marks]
 
